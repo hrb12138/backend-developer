@@ -5,6 +5,7 @@ import me.scpark.domain.Article;
 import me.scpark.dto.AddArticleRequest;
 import me.scpark.dto.UpdateArticleRequest;
 import me.scpark.repository.BlogRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,11 @@ class BlogApiControllerTest {
 
     @Autowired
     private BlogRepository blogRepository;
+
+    @BeforeEach
+    public void deleteAll() {
+        blogRepository.deleteAll();
+    }
 
     @DisplayName("블로그 글 추가에 성공한다")
     @Test
